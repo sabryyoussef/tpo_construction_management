@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Template Tree View -->
+    <record id="view_tpo_project_template_tree" model="ir.ui.view">
+        <field name="name">tpo.project.template.tree</field>
+        <field name="model">tpo.project.template</field>
+        <field name="arch" type="xml">
+            <list string="Project Templates">
+                <field name="name"/>
+                <field name="category"/>
+                <field name="default_phase"/>
+                <field name="usage_count"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    
+    <!-- Template Form View -->
+    <record id="view_tpo_project_template_form" model="ir.ui.view">
+        <field name="name">tpo.project.template.form</field>
+        <field name="model">tpo.project.template</field>
+        <field name="arch" type="xml">
+            <form string="Project Template">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="category"/>
+                            <field name="default_phase"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="usage_count" widget="statinfo" string="Projects Created"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Description">
+                            <field name="description" placeholder="Describe this template and when to use it..."/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Default Team">
+                            <group>
+                                <group>
+                                    <field name="default_project_manager_id"/>
+                                    <field name="default_technical_office_engineer_id"/>
+                                </group>
+                                <group>
+                                    <field name="default_site_engineer_id"/>
+                                    <field name="default_document_controller_id"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Document Control">
+                            <group>
+                                <field name="default_document_control_code"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Template Search View -->
+    <record id="view_tpo_project_template_search" model="ir.ui.view">
+        <field name="name">tpo.project.template.search</field>
+        <field name="model">tpo.project.template</field>
+        <field name="arch" type="xml">
+            <search string="Project Templates">
+                <field name="name"/>
+                <field name="category"/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    
+    <!-- Template Action -->
+    <record id="action_tpo_project_template" model="ir.actions.act_window">
+        <field name="name">Project Templates</field>
+        <field name="res_model">tpo.project.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Project Template
+            </p>
+            <p>
+                Templates help you quickly create projects with pre-filled information,
+                team assignments, and standard configurations.
+            </p>
+        </field>
+    </record>
+    
+    <!-- Template Wizard Form View -->
+    <record id="view_tpo_project_template_wizard_form" model="ir.ui.view">
+        <field name="name">tpo.project.template.wizard.form</field>
+        <field name="model">tpo.project.template.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create Project from Template">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="template_id" options="{'no_create': True}" required="1"/>
+                            <field name="project_name" required="1"/>
+                            <field name="partner_id" required="1"/>
+                            <field name="project_id"/>
+                        </group>
+                    </group>
+                    <group string="Options">
+                        <field name="copy_team"/>
+                        <field name="copy_document_control"/>
+                        <field name="apply_phase"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Create Project" name="action_create_project" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Template Wizard Action -->
+    <record id="action_tpo_project_template_wizard" model="ir.actions.act_window">
+        <field name="name">Create Project from Template</field>
+        <field name="res_model">tpo.project.template.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
+

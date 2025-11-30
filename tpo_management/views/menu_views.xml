@@ -4,6 +4,9 @@
     
     <!-- Projects -->
     <menuitem id="menu_tpo_projects" name="Projects" parent="menu_tpo_root" action="action_tpo_project" sequence="10"/>
+    <menuitem id="menu_tpo_project_dashboard" name="Project Dashboard" parent="menu_tpo_root" action="action_tpo_project_dashboard" sequence="9"/>
+    <menuitem id="menu_tpo_project_templates" name="Project Templates" parent="menu_tpo_root" action="action_tpo_project_template" sequence="5"/>
+    <menuitem id="menu_tpo_project_code_rules" name="Project Code Rules" parent="menu_tpo_root" action="action_tpo_project_code_rule" sequence="6"/>
     
     <!-- Pre-Execution & Planning -->
     <menuitem id="menu_tpo_pre_execution" name="Pre-Execution &amp; Planning" parent="menu_tpo_root" sequence="20"/>

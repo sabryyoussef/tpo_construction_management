@@ -25,15 +25,26 @@ A project manager needs to create a new construction project called "Al-Riyadh T
 4. You will see the Projects list view
 
 #### Step 2: Create New Project
+**Option A: Create from Template (Recommended)**
+1. Click the **Create from Template** button in the project form header
+2. Select a template from the dropdown
+3. Fill in the project name and client
+4. Choose what to copy from template (team, phase, document control)
+5. Click **Create Project**
+
+**Option B: Create Manually**
 1. Click the **Create** button (or press `Ctrl+N`)
 2. The project form will open
 
 #### Step 3: Fill Basic Project Information
-1. **Project Code**: This is auto-generated (e.g., `TPO-0001`) - DO NOT EDIT
+1. **Project Code**: This is auto-generated based on configured code rules (e.g., `TPO-0001` or `2025-ABC-RES-001`) - DO NOT EDIT
+   - Code format can be customized via **Project Code Rules** menu
+   - Supports placeholders: {YEAR}, {CLIENT_CODE}, {TYPE}, {SEQUENCE}
 2. **Project Name**: Enter `Al-Riyadh Tower`
 3. **Client**: Click the search icon and select `ABC Construction Company`
    - If client doesn't exist, create it first via Contacts
 4. **Project**: (Optional) Link to standard Odoo project if applicable
+5. **Template**: (Read-only) Shows which template was used if created from template
 
 #### Step 4: Set Project Phase
 1. **Current Phase**: Select from dropdown:
@@ -199,24 +210,262 @@ A user needs to find specific projects among many active projects.
 
 ---
 
+## Use Case 1.6: Create Project from Template
+
+### Scenario
+A project manager needs to create multiple similar projects and wants to use a template to speed up the process.
+
+### Steps
+
+#### Step 1: Create or Select Template
+1. Navigate to **TPO Management > Project Templates**
+2. Either:
+   - Select an existing template, or
+   - Create a new template with common project settings
+
+#### Step 2: Create Project from Template
+1. Navigate to **TPO Management > Projects**
+2. Click **Create** button
+3. Click **Create from Template** button in the form header
+4. A wizard will open
+
+#### Step 3: Fill Template Wizard
+1. **Template**: Select the template to use
+2. **Project Name**: Enter the new project name
+3. **Client**: Select the client for this project
+4. **Related Project**: (Optional) Link to Odoo project
+5. **Options**:
+   - ✓ **Copy Team Members**: Copy default team from template
+   - ✓ **Copy Document Control Code**: Use template's document control code
+   - ✓ **Apply Default Phase**: Set phase from template
+
+#### Step 4: Create Project
+1. Click **Create Project** button
+2. Project is created with all template settings applied
+3. You can modify any fields after creation
+
+### Expected Result
+- Project created quickly with pre-filled information
+- Consistent project setup across similar projects
+- Time saved in project creation
+
+---
+
+## Use Case 1.7: Duplicate/Clone a Project
+
+### Scenario
+A project manager needs to create a similar project based on an existing one.
+
+### Steps
+
+#### Step 1: Open Project to Clone
+1. Navigate to **TPO Management > Projects**
+2. Open the project you want to duplicate
+
+#### Step 2: Start Duplication
+1. Click the **Duplicate** button in the form header
+2. A wizard will open
+
+#### Step 3: Configure Clone Options
+1. **Project to Clone**: (Read-only) Shows the source project
+2. **New Project Name**: Enter name for the new project (default: "[Original Name] (Copy)")
+3. **New Client**: Select client (defaults to original client)
+4. **Clone Options**:
+   - ✓ **Copy Team Members**: Copy all team assignments
+   - ✓ **Copy Phase**: Copy current phase
+   - ☐ **Copy Dates**: Copy start/end dates (usually unchecked)
+   - ✓ **Copy Document Control Code**: Copy document control settings
+
+#### Step 4: Create Duplicate
+1. Click **Duplicate** button
+2. New project is created with selected settings
+3. A new project code is automatically generated
+
+### Expected Result
+- New project created based on existing one
+- Selected information copied automatically
+- Ready for customization
+
+---
+
+## Use Case 1.8: Bulk Update Projects
+
+### Scenario
+A project manager needs to update the phase or team members for multiple projects at once.
+
+### Steps
+
+#### Step 1: Select Projects
+1. Navigate to **TPO Management > Projects**
+2. Select multiple projects using checkboxes
+3. You can use "Select All" if needed
+
+#### Step 2: Bulk Update Phase
+1. With projects selected, use the action menu or:
+   - Right-click and select **Bulk Update Phase**
+2. A wizard opens showing selected projects
+3. Select the new phase from dropdown
+4. Click **Apply**
+
+#### Step 3: Bulk Update Team Members
+1. Select projects
+2. Use action menu to open **Bulk Update Team** wizard
+3. Select team members to assign:
+   - Project Manager
+   - Technical Office Engineer
+   - Site Engineer
+   - Document Controller
+4. Click **Apply**
+
+#### Step 4: Bulk Archive/Unarchive
+1. Select projects to archive
+2. Use action menu to **Archive Projects**
+3. Or select archived projects and use **Unarchive Projects**
+
+### Expected Result
+- Multiple projects updated simultaneously
+- Time saved on repetitive operations
+- Consistent updates across projects
+
+---
+
+## Use Case 1.9: Configure Project Code Rules
+
+### Scenario
+An administrator wants to customize how project codes are generated to match organizational standards.
+
+### Steps
+
+#### Step 1: Navigate to Code Rules
+1. Go to **TPO Management > Project Code Rules**
+2. View existing rules or create new one
+
+#### Step 2: Create Code Rule
+1. Click **Create** button
+2. Fill in:
+   - **Rule Name**: e.g., "Standard Format"
+   - **Code Format**: Enter format with placeholders
+     - Example: `{YEAR}-{CLIENT_CODE}-{SEQUENCE}`
+     - Available: {YEAR}, {CLIENT_CODE}, {TYPE}, {SEQUENCE}
+   - **Sequence**: Set priority (lower numbers = higher priority)
+
+#### Step 3: Configure Format Options
+1. **Format Options** tab:
+   - ✓ **Include Year**: Add year to code
+     - **Year Format**: YYYY (2025) or YY (25)
+   - ✓ **Include Client Code**: Use client reference/initials
+     - **Client Code Field**: Field to use (default: 'ref')
+   - ✓ **Include Project Type**: Add project type
+     - **Project Type Field**: Field name on project
+
+#### Step 4: Configure Sequence
+1. **Sequence Configuration** tab:
+   - **Sequence Prefix**: Optional prefix for sequence part
+   - **Sequence Padding**: Number of digits (e.g., 4 = 0001)
+   - **Sequence Start**: Starting number (default: 1)
+
+#### Step 5: Preview and Save
+1. Check **Preview** field to see example code
+2. Set **Active** to enable the rule
+3. Click **Save**
+
+### Expected Result
+- Custom project code format configured
+- New projects use the configured format
+- Preview shows how codes will look
+
+---
+
+## Use Case 1.10: View Project Dashboard
+
+### Scenario
+A project manager wants a quick overview of project health and status.
+
+### Steps
+
+#### Step 1: Access Dashboard
+1. Navigate to **TPO Management > Project Dashboard**
+2. Or open a project and switch to dashboard view
+
+#### Step 2: View Project Overview
+1. **Overview** tab shows:
+   - **Project Health**:
+     - Phase completion percentage (progress bar)
+     - Overdue status indicator
+     - Days remaining until end date
+   - **Document Summary**:
+     - Total documents count
+     - Counts by document type (BOQs, Shop Drawings, RFIs, etc.)
+
+#### Step 3: View Team Information
+1. **Team** tab shows all assigned team members
+
+#### Step 4: View Relationships
+1. **Relationships** tab shows:
+   - Parent project (if part of hierarchy)
+   - Child projects
+   - Related projects
+
+### Expected Result
+- Quick visual overview of project status
+- Easy identification of issues (overdue, missing documents)
+- Better project management decisions
+
+---
+
+## Use Case 1.11: Manage Project Relationships
+
+### Scenario
+A project manager needs to link related projects or create a project hierarchy.
+
+### Steps
+
+#### Step 1: Open Project
+1. Navigate to **TPO Management > Projects**
+2. Open the project you want to configure
+
+#### Step 2: Set Parent Project
+1. Go to **Project Relationships** tab
+2. **Hierarchy** section:
+   - **Parent Project**: Select a parent project if this is a sub-project
+   - **Child Projects**: (Read-only) Shows projects that have this as parent
+
+#### Step 3: Link Related Projects
+1. **Related Projects** section:
+   - **Related Projects**: Select projects that are related to this one
+   - Use tags to add/remove related projects
+   - **Related Projects Count**: Shows number of linked projects
+
+### Expected Result
+- Project hierarchy established
+- Related projects linked for easy navigation
+- Better organization of complex project structures
+
+---
+
 ## Best Practices
 
 ### Project Creation
+- **Use templates** for similar projects to save time and ensure consistency
 - **Complete all fields** during creation to avoid missing information later
 - **Assign all team members** upfront to enable proper workflow
 - **Set realistic dates** based on project scope
 - **Use descriptive project names** for easy identification
+- **Configure code rules** to match organizational standards
 
 ### Project Management
 - **Update phase regularly** as project progresses
-- **Review document summary** frequently to track progress
+- **Review dashboard** daily for project health indicators
+- **Use bulk operations** for managing multiple projects
 - **Use filters** to manage multiple projects efficiently
 - **Archive completed projects** to keep active list clean
+- **Link related projects** to maintain project relationships
 
 ### Document Control
 - **Establish clear naming conventions** using Document Control Code
 - **Train team members** on naming standards
 - **Review document counts** weekly for project health
+- **Use templates** to standardize project setup
 
 ---
 
@@ -237,7 +486,22 @@ A user needs to find specific projects among many active projects.
 **Solution**: Verify users exist in Odoo and have appropriate access rights
 
 ### Issue: Project code not auto-generating
-**Solution**: Check if sequence is configured in system parameters
+**Solution**: 
+- Check if a Project Code Rule is active in **TPO Management > Project Code Rules**
+- If no rule exists, system will use default sequence
+- Verify sequence configuration in the active code rule
+
+### Issue: Template not appearing in dropdown
+**Solution**: 
+- Ensure template is marked as Active
+- Check user permissions for template access
+- Verify template exists in **TPO Management > Project Templates**
+
+### Issue: Cannot duplicate project
+**Solution**: 
+- Ensure you have write permissions on projects
+- Verify the source project is not archived
+- Check that project model is properly configured
 
 ### Issue: Client not appearing in dropdown
 **Solution**: Create client first via Contacts app, then return to project creation
@@ -245,4 +509,12 @@ A user needs to find specific projects among many active projects.
 ---
 
 **Last Updated**: November 2025
+
+**Note**: This document has been updated to include new features:
+- Project Templates (Use Case 1.6)
+- Project Cloning (Use Case 1.7)
+- Bulk Operations (Use Case 1.8)
+- Project Code Rules (Use Case 1.9)
+- Project Dashboard (Use Case 1.10)
+- Project Relationships (Use Case 1.11)
 

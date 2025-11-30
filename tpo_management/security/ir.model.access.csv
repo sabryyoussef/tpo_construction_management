@@ -1,5 +1,10 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_tpo_project_user,tpo.project.user,model_tpo_project,base.group_user,1,1,1,1
+access_tpo_project_template_user,tpo.project.template.user,model_tpo_project_template,base.group_user,1,1,1,1
+access_tpo_project_code_rule_user,tpo.project.code.rule.user,model_tpo_project_code_rule,base.group_user,1,1,1,1
+access_tpo_project_template_wizard_user,tpo.project.template.wizard.user,model_tpo_project_template_wizard,base.group_user,1,1,1,1
+access_tpo_project_bulk_wizard_user,tpo.project.bulk.wizard.user,model_tpo_project_bulk_wizard,base.group_user,1,1,1,1
+access_tpo_project_clone_wizard_user,tpo.project.clone.wizard.user,model_tpo_project_clone_wizard,base.group_user,1,1,1,1
 access_tpo_boq_user,tpo.boq.user,model_tpo_boq,base.group_user,1,1,1,1
 access_tpo_project_schedule_user,tpo.project.schedule.user,model_tpo_project_schedule,base.group_user,1,1,1,1
 access_tpo_material_submittal_user,tpo.material.submittal.user,model_tpo_material_submittal,base.group_user,1,1,1,1

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tpo_project_clone_wizard_form" model="ir.ui.view">
+        <field name="name">tpo.project.clone.wizard.form</field>
+        <field name="model">tpo.project.clone.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Duplicate Project">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="project_id" readonly="1"/>
+                            <field name="new_name" required="1"/>
+                            <field name="new_partner_id"/>
+                        </group>
+                    </group>
+                    <group string="Clone Options">
+                        <field name="copy_team"/>
+                        <field name="copy_phase"/>
+                        <field name="copy_dates"/>
+                        <field name="copy_document_control"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Duplicate" name="action_clone" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
+

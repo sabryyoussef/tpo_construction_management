@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 
 from . import tpo_project
+from . import tpo_project_template
+from . import tpo_project_code_rule
 from . import boq
 from . import project_schedule
 from . import material_submittal

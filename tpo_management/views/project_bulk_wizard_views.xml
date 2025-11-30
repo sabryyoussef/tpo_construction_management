@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tpo_project_bulk_wizard_form" model="ir.ui.view">
+        <field name="name">tpo.project.bulk.wizard.form</field>
+        <field name="model">tpo.project.bulk.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bulk Update Projects">
+                <sheet>
+                    <group>
+                        <field name="update_type" readonly="1"/>
+                        <field name="project_ids" widget="many2many_tags" readonly="1"/>
+                    </group>
+                    <group string="Update Options" invisible="update_type != 'phase'">
+                        <field name="new_phase" required="update_type == 'phase'"/>
+                    </group>
+                    <group string="Team Members" invisible="update_type != 'team'">
+                        <field name="project_manager_id"/>
+                        <field name="technical_office_engineer_id"/>
+                        <field name="site_engineer_id"/>
+                        <field name="document_controller_id"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Apply" name="action_apply" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
+
